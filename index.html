@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Richa! 💝</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #f6d365 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 20px;
+      color: #333;
+    }
+
+    /* Floating background hearts/sparkles */
+    .floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      max-width: 550px;
+      width: 100%;
+      border-radius: 28px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(255, 71, 126, 0.25);
+      border: 3px solid #fff;
+      transition: transform 0.3s ease;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.5rem;
+      color: #ff3377;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    /* Interactive Cake */
+    .cake-container {
+      margin: 20px auto;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .cake-container:hover {
+      transform: scale(1.08);
+    }
+
+    .cake-emoji {
+      font-size: 80px;
+      display: block;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.1));
+    }
+
+    .cake-hint {
+      font-size: 0.85rem;
+      color: #ff3377;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    /* Funny Roast / Sweet Box */
+    .message-box {
+      background: #fff0f5;
+      border-left: 5px solid #ff3377;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 25px 0;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .message-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      background: #ff3377;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .message-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #2d2d2d;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    button {
+      font-family: 'Fredoka', sans-serif;
+      border: none;
+      padding: 14px 24px;
+      font-size: 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 600;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #ff3377, #ff758c);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 51, 119, 0.35);
+    }
+
+    .btn-secondary {
+      background: #ffe066;
+      color: #5c4300;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      background: #ffd43b;
+    }
+
+    /* Runaway Gift Button Section */
+    .gift-zone {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px dashed #ffc2d1;
+      position: relative;
+      height: 110px;
+    }
+
+    .gift-label {
+      font-size: 0.95rem;
+      color: #777;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    #runawayBtn {
+      background: #6c5ce7;
+      color: white;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: all 0.18s ease-out;
+      white-space: nowrap;
+    }
+
+    /* Modal Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      max-width: 420px;
+      text-align: center;
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: #ff3377;
+      margin-bottom: 12px;
+    }
+
+    .modal-content p {
+      margin-bottom: 20px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <div class="card">
+    <h1>Happy Birthday, Richa! 💝</h1>
+    <p class="subtitle">Celebrating another year of you being fabulous (and slightly dramatic) ✨</p>
+
+    <div class="cake-container" onclick="blowCandles()">
+      <span class="cake-emoji" id="cakeEmoji">🎂</span>
+      <div class="cake-hint" id="cakeHint">Tap the cake to blow out the candles!</div>
+    </div>
+
+    <div class="message-box" id="messageBox">
+      <span class="message-tag" id="msgTag">Official Wish 💌</span>
+      <p class="message-text" id="msgText">
+        Happy Birthday Richa! May your day be filled with love, laughter, and zero responsibilities! 💝
+      </p>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-primary" onclick="nextMessage()">Read More Wishes 🎲</button>
+      <button class="btn-secondary" onclick="launchConfetti()">Throw Confetti 🎉</button>
+    </div>
+
+    <div class="gift-zone" id="giftZone">
+      <p class="gift-label">Want your ₹10,00,000 birthday gift? Click below 👇</p>
+      <button id="runawayBtn" onmouseover="moveButton()" onclick="caughtGift()">Claim Gift 🎁</button>
+    </div>
+  </div>
+
+  <!-- Gift Modal -->
+  <div class="modal" id="giftModal">
+    <div class="modal-content">
+      <h2>Nice Try, Richa! 😂💝</h2>
+      <p>
+        Error 404: Cash not found! <br><br>
+        Instead, you win <b>unlimited virtual hugs</b>, free birthday calories (they don't count today!), and the privilege of treating <i>me</i> to cake! 🍰✨
+      </p>
+      <button class="btn-primary" onclick="closeModal()">Accept My Fate 💖</button>
+    </div>
+  </div>
+
+  <script>
+    // Alternating Sweet & Funny Messages for Richa
+    const messages = [
+      {
+        tag: "Official Wish 💌",
+        text: "Happy Birthday Richa! May your day be filled with love, laughter, and zero responsibilities! 💝"
+      },
+      {
+        tag: "Brutal Honesty 😂",
+        text: "Congrats on leveling up, Richa! You're not getting older—you're just becoming a classic... like a vintage meme. 👵✨"
+      },
+      {
+        tag: "Sweet & Pure 💖",
+        text: "Seriously though, the world is way brighter, funnier, and cooler with you in it. Never stop being amazing! 🌟"
+      },
+      {
+        tag: "Important Warning 🚨",
+        text: "At your age, 'getting lucky' means walking into a room and actually remembering why you went in there. Happy Birthday! 🧠💨"
+      },
+      {
+        tag: "Heartfelt Note 💝",
+        text: "Wishing you endless happiness, crazy good luck, and all the success your heart desires this year, Richa! 🥂"
+      },
+      {
+        tag: "Scientific Fact 🔬",
+        text: "Scientists say birthdays are good for your health. People who have the most of them live the longest. You're doing great! 🎂"
+      }
+    ];
+
+    let msgIndex = 0;
+    let candlesBlown = false;
+    let escapeCount = 0;
+
+    function nextMessage() {
+      msgIndex = (msgIndex + 1) % messages.length;
+      const box = document.getElementById("messageBox");
+      box.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        document.getElementById("msgTag").innerText = messages[msgIndex].tag;
+        document.getElementById("msgText").innerText = messages[msgIndex].text;
+        box.style.transform = "scale(1)";
+      }, 150);
+    }
+
+    function blowCandles() {
+      const cake = document.getElementById("cakeEmoji");
+      const hint = document.getElementById("cakeHint");
+      if (!candlesBlown) {
+        cake.innerText = "🍰";
+        hint.innerText = "Woohoo! Wish made! (Calories don't count today!) 🎉";
+        candlesBlown = true;
+        launchConfetti();
+      } else {
+        cake.innerText = "🎂";
+        hint.innerText = "Candles relit! Tap again to make another wish ✨";
+        candlesBlown = false;
+      }
+    }
+
+    // Playful Runaway Gift Button
+    function moveButton() {
+      if (escapeCount >= 5) return; // Let her catch it after 5 tries!
+      escapeCount++;
+      const btn = document.getElementById("runawayBtn");
+      const zone = document.getElementById("giftZone");
+
+      const maxX = zone.clientWidth - btn.clientWidth - 10;
+      const maxY = zone.clientHeight - btn.clientHeight - 5;
+
+      const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(25, Math.floor(Math.random() * maxY));
+
+      btn.style.left = randomX + "px";
+      btn.style.top = randomY + "px";
+      btn.style.transform = "none";
+
+      if (escapeCount === 3) {
+        btn.innerText = "Too slow, Richa! 😜";
+      } else if (escapeCount === 5) {
+        btn.innerText = "Okay fine, click me! 😅";
+      }
+    }
+
+    function caughtGift() {
+      document.getElementById("giftModal").style.display = "flex";
+      launchConfetti();
+    }
+
+    function closeModal() {
+      document.getElementById("giftModal").style.display = "none";
+    }
+
+    // Floating Hearts Background
+    const bg = document.getElementById("floatingBg");
+    const icons = ["💝", "💖", "✨", "🎈", "🌸", "🥳"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "floater";
+      span.innerText = icons[Math.floor(Math.random() * icons.length)];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDuration = (6 + Math.random() * 7) + "s";
+      span.style.animationDelay = (Math.random() * 5) + "s";
+      bg.appendChild(span);
+    }
+
+    // Confetti Effect
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let confetti = [];
+    const colors = ["#ff3377", "#ffbe0b", "#fb5607", "#8338ec", "#3a86ff", "#06d6a0"];
+
+    function launchConfetti() {
+      for (let i = 0; i < 120; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 5,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 4 + 2,
+          angle: Math.random() * 360
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach((p, i) => {
+        p.y += p.speed;
+        p.angle += 4;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+
+        if (p.y > canvas.height) confetti.splice(i, 1);
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    animateConfetti();
+    window.onload = launchConfetti;
+    window.onresize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+  </script>
+</body>
+</html>
